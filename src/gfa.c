@@ -84,8 +84,8 @@ status_t set_version(const char *h_line, const char *newline, gfa_props *g)
  */
 u32 get_num_vid(const char *str, u32 linum)
 {
-	char *start = NULL;
-	char *end = NULL;
+	const char *start = NULL;
+	const char *end = NULL;
 	int count = 0;
 	do {
 		start = end;
@@ -95,7 +95,7 @@ u32 get_num_vid(const char *str, u32 linum)
 		count++;
 	} while (count < 2);
 
-	u32 num = strtoull(start, &end, 10);
+	u32 num = strtoull(start, NULL, 10);
 
 	return num;
 }
